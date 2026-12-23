@@ -263,7 +263,7 @@
         </ol>
     </p>
 
-    <h3><a name="CONTEXT_CREATION">The Drawing Buffer</a></h3>
+    <h3><a name="THE_DRAWING_BUFFER">The Drawing Buffer</a></h3>
 
     <p>
     Different from WebGL 1.0, the <code>depth</code>, <code>stencil</code>, and
@@ -3031,7 +3031,7 @@ WebGL2RenderingContext includes WebGL2RenderingContextOverloads;
         </p>
 
         <p>
-        As discussed in the <a href="#CLIENT_WAIT_SYNC">differences section</a>, WebGL implementations must impose a
+        As discussed in the <a href="#CLIENT_WAIT_SYNC_DIFFERENCES">differences section</a>, WebGL implementations must impose a
         short maximum timeout to prevent blocking the main thread for long periods of time. The
         implementation-defined timeout may be queried by calling <code>getParameter</code> with the
         argument <code>MAX_CLIENT_WAIT_TIMEOUT_WEBGL</code>. If <code>timeout</code> is larger than this
@@ -3905,7 +3905,7 @@ WebGL2RenderingContext includes WebGL2RenderingContextOverloads;
         <code>waitSync</code> takes <code>GLint64</code> values instead of </code>GLuint64</code> for timeout.
     </p>
 
-    <h3><a name="CLIENT_WAIT_SYNC">clientWaitSync</a></h3>
+    <h3><a name="CLIENT_WAIT_SYNC_DIFFERENCES">clientWaitSync</a></h3>
     <p>
         In the WebGL 2.0 API, WebGL implementations must enforce a short maximum timeout on calls to clientWaitSync in
         order to avoid blocking execution of the main thread for excessive periods of time. This timeout may be queried
