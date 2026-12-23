@@ -1956,7 +1956,7 @@ WebGL2RenderingContext includes WebGL2RenderingContextOverloads;
 
       <dt>
         <p class="idl-code">
-          undefined texImage3D(GLenum target, GLint level, GLenum internalformat, GLsizei width,
+          undefined texImage3D(GLenum target, GLint level, GLint internalformat, GLsizei width,
                           GLsizei height, GLsizei depth, GLint border, GLenum format, GLenum type,
                           TexImageSource source) // May throw DOMException
           <span class="gl-spec">
@@ -1966,7 +1966,7 @@ WebGL2RenderingContext includes WebGL2RenderingContextOverloads;
         </p>
       </dt>
       <dd>
-        <p>Update a rectangular subregion of the currently bound WebGLTexture. </p>
+        <p>Allocates and initializes the specified mipmap level of a three-dimensional or two-dimensional array texture.</p>
         <p>Uploading subregions of elements is detailed in <a href="#DOM_UPLOAD_UNPACK_PARAMS">Pixel
            store parameters for uploads from <code>TexImageSource</code></a>.
         <p>See <a href="../1.0/index.html#TEXIMAGE2D_HTML">texImage2D</a> for the interpretation of the <em>format</em> and <em>type</em> arguments, and notes on the <code>UNPACK_PREMULTIPLY_ALPHA_WEBGL</code> pixel storage parameter. </p>
