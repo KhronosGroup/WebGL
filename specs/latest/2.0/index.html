@@ -82,13 +82,13 @@
         objects for the
         <a href="http://www.w3.org/TR/html5/the-canvas-element.html"
            title="HTML 5 Canvas Element">
-            HTML 5 <span class="prop-name">canvas</span> element <a href="#refsCANVAS">[CANVAS]</a>.
-        </a>
+            HTML 5 <span class="prop-name">canvas</span> element</a>
+        <a href="#refsCANVAS">[CANVAS]</a>.
         This context allows rendering using an API that conforms closely to the OpenGL ES 3.0 API.
     </p>
     <p>
       This document should be read as an extension to the <a href="https://www.khronos.org/registry/webgl/specs/latest/1.0/">
-        WebGL 1.0 specification</a>. It will only describe the differences from 1.0.</a>
+        WebGL 1.0 specification</a>. It will only describe the differences from 1.0.</p>
 
     <h2 class="no-toc">Status of this document</h2>
 
@@ -1546,7 +1546,7 @@ WebGL2RenderingContext includes WebGL2RenderingContextOverloads;
       </dd>
       <dt class="idl-code">any getRenderbufferParameter(GLenum target, GLenum pname)
           <span class="gl-spec">
-            (<a href="https://www.khronos.org/registry/OpenGL/specs/es/3.0/es_spec_3.0.pdf#nameddest=subsection.6.1.14">OpenGL ES 2.0 &sect;6.1.14</a>,
+            (<a href="https://www.khronos.org/registry/OpenGL/specs/es/3.0/es_spec_3.0.pdf#nameddest=subsection.6.1.14">OpenGL ES 3.0.6 &sect;6.1.14</a>,
             similar to <a class="nonnormative" href="https://registry.khronos.org/OpenGL-Refpages/es3.0/html/glGetRenderbufferParameteriv.xhtml">glGetRenderbufferParameteriv</a>)
           </span>
       </dt>
@@ -3814,9 +3814,7 @@ WebGL2RenderingContext includes WebGL2RenderingContextOverloads;
         In OpenGL, insufficient uniform block backing is allowed to cause GL interruption or termination.
         See OpenGL ES 3.0 specification section 2.12.6 <span class="gl-spec">
         (<a href="https://www.khronos.org/registry/OpenGL/specs/es/3.0/es_spec_3.0.pdf#nameddest=subsection.2.12.6">
-        OpenGL ES 3.0.6 &sect;2.12.6</a>), under "Uniform Buffer Object Bindings."
-    </div>
-
+        OpenGL ES 3.0.6 &sect;2.12.6</a>)</span>, under "Uniform Buffer Object Bindings."
     </div>
 
     <h3>Default Framebuffer</h3>
@@ -3901,8 +3899,8 @@ WebGL2RenderingContext includes WebGL2RenderingContextOverloads;
     <p>
         In the WebGL 2.0 API <code>TIMEOUT_IGNORED</code> is defined as a <code>GLint64</code> with the value
         <code>-1</code> instead of a <code>GLuint64</code> with the value <code>0xFFFFFFFFFFFFFFFF</code>. This
-        is because Javascript cannot accurately represent an integer that large. For the same reason
-        <code>waitSync</code> takes <code>GLint64</code> values instead of </code>GLuint64</code> for timeout.
+        is because JavaScript cannot accurately represent an integer that large. For the same reason
+        <code>waitSync</code> takes <code>GLint64</code> values instead of <code>GLuint64</code> for timeout.
     </p>
 
     <h3><a name="CLIENT_WAIT_SYNC">clientWaitSync</a></h3>
@@ -4187,7 +4185,7 @@ WebGL2RenderingContext includes WebGL2RenderingContextOverloads;
     <div class="note">
         This undefined behavior is in the OpenGL ES 3.0 specification section 3.9.2 <span class="gl-spec">
         (<a href="https://www.khronos.org/registry/OpenGL/specs/es/3.0/es_spec_3.0.pdf#nameddest=subsection.3.9.2">
-        OpenGL ES 3.0.6 &sect;3.9.2</a>).
+        OpenGL ES 3.0.6 &sect;3.9.2</a>)</span>.
     </div>
 
     <h3><a name="FRAMEBUFFER_COLOR_ATTACHMENTS">Framebuffer color attachments</a></h3>
@@ -4281,9 +4279,9 @@ WebGL2RenderingContext includes WebGL2RenderingContextOverloads;
          pixels to a sub area of the entire data store, we can use <code>PACK_ROW_LENGTH</code> to
          specify the data store width, and <code>PACK_SKIP_PIXELS</code>,
          <code>PACK_SKIP_ROWS</code>, <em>width</em> and <em>height</em> to specify the subarea's
-         xoffset, yoffset, width, and height</code>.
+         xoffset, yoffset, width, and height.
 
-      <p>These contraints also forbid row and image overlap, where the situations are not tested in
+      <p>These constraints also forbid row and image overlap, where the situations are not tested in
          the OpenGL ES 3.0 DEQP test suites, and many drivers behave incorrectly. They also forbid
          skipping random pixels or rows, but that can be achieved by adjusting the data store offset
          accordingly.
