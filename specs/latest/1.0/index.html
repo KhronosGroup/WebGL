@@ -80,8 +80,8 @@
         objects for the
         <a href="https://www.w3.org/TR/html5/scripting-1.html#the-canvas-element"
            title="HTML 5 Canvas Element">
-            HTML 5 <span class="prop-name">canvas</span> element <a href="#refsCANVAS">[CANVAS]</a>.
-        </a>
+            HTML 5 <span class="prop-name">canvas</span> element</a>
+        <a href="#refsCANVAS">[CANVAS]</a>.
         This context allows rendering using an API that conforms closely to the OpenGL ES 2.0 API.
     </p>
 
@@ -495,7 +495,7 @@ gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
     </p>
     <p>
         Passing a WebGL-rendered Canvas to the <code>drawImage</code> method
-        of <code>CanvasRenderingContext2D</code> may or may not need to modify the the rendered
+        of <code>CanvasRenderingContext2D</code> may or may not need to modify the rendered
         WebGL content during the drawing operation, depending on the premultiplication needs of the
         <code>CanvasRenderingContext2D</code> implementation.
     </p>
@@ -850,7 +850,7 @@ enum WebGLPowerPreference { "default", "low-power", "high-performance" };
                     For example, with <code>premultipliedAlpha:true</code>
                     <code>vec4(1.0, 0.0, 0.0, 0.5)</code> might display as green
                     instead of red, possibly due to optimized packed compositing math overflows.
-                    This is left undefined due to the intractible performance impact of requiring
+                    This is left undefined due to the intractable performance impact of requiring
                     consistent behavior.
                 </div>
             </p>
@@ -862,7 +862,7 @@ enum WebGLPowerPreference { "default", "low-power", "high-performance" };
         <dt> <span class=prop-value>preserveDrawingBuffer</span>
             <dd>
                 If false, once the drawing buffer is presented as described in
-                the<a href="#THE_DRAWING_BUFFER">Drawing Buffer</a> section, the contents of the
+                the <a href="#THE_DRAWING_BUFFER">Drawing Buffer</a> section, the contents of the
                 drawing buffer are cleared to their default values.  All elements of the drawing
                 buffer (color, depth and stencil) are cleared.  If the value is true the buffers
                 will not be cleared and will preserve their values until cleared or overwritten by
@@ -2046,7 +2046,7 @@ WebGLRenderingContext includes WebGLRenderingContextOverloads;
         <dd>
             The actual width of the drawing buffer. May be different from the
             <code>width</code> attribute of the <code>HTMLCanvasElement</code> if
-            the implementation is unable to satisfy the requested widthor height.
+            the implementation is unable to satisfy the requested width or height.
 
         <dt>
             <code class=attribute-name>
@@ -2782,7 +2782,7 @@ WebGLRenderingContext includes WebGLRenderingContextOverloads;
 
             First, the source image data is conceptually converted to the color space specified by
             the <a href="#DOM-WebGLRenderingContext-unpackColorSpace">unpackColorSpace</a>
-            attribute, except if the
+            attribute, except if
             the <code>UNPACK_COLORSPACE_CONVERSION_WEBGL</code> pixel storage parameter is set
             to <code>NONE</code>. <br><br>
 
@@ -3178,7 +3178,7 @@ WebGLRenderingContext includes WebGLRenderingContextOverloads;
             objects attached to a program affect neither that program's link status, nor the
             executable code that program may reference. <br><br>
 
-            If the given program is also the the current program object in use as defined
+            If the given program is also the current program object in use as defined
             by <code>useProgram</code>, below, then:
 
             <ul>
@@ -3708,7 +3708,7 @@ dictionary WebGLContextEventInit : <a href="http://www.w3.org/TR/domcore/#eventi
         <li> Let <em>canvas</em> be the <em>context's</em>
         <a href="#context-canvas">canvas</a>. </li>
 
-        <li> If </em>context's</em> <a href="#webgl-context-lost-flag">webgl context lost</a> flag
+        <li> If <em>context's</em> <a href="#webgl-context-lost-flag">webgl context lost</a> flag
         is set, abort these steps. </li>
 
         <li> Set <em>context's</em> <a href="#webgl-context-lost-flag">webgl context lost</a>
@@ -4674,7 +4674,7 @@ extensions.
     Identifiers in shaders may contain double-underscores, for example as in <code>"g__Foo"</code>.
 </p>
 <div class="note rationale">
-    To ensure robust portablility, implementations shall support this even if the underlying driver does not support this. (via e.g. mangling)
+    To ensure robust portability, implementations shall support this even if the underlying driver does not support this. (via e.g. mangling)
 </div>
 
 
