@@ -232,7 +232,7 @@
         <li> If <code>getContext()</code> was invoked with a second argument, <em>options</em>, set
              the attributes of <em>contextAttributes</em> from those specified in <em>options</em>.
 
-        <li> <a href="#create-a-drawing-buffer">Create a <em>drawing buffer</em></a> using the settings
+        <li> <a href="../1.0/index.html#create-a-drawing-buffer">Create a <em>drawing buffer</em></a> using the settings
              specified in <em>contextAttributes</em>, and associate the <em>drawing buffer</em>
              with <em>context</em>.
 
@@ -240,7 +240,7 @@
 
           <ol class="nestedlist">
 
-          <li> <a href="#fire-a-webgl-context-creation-error">Fire a WebGL context creation
+          <li> <a href="../1.0/index.html#fire-a-webgl-context-creation-error">Fire a WebGL context creation
           error</a> at <em>canvas</em>.
 
           <li> Return null and terminate these steps.
@@ -2507,8 +2507,8 @@ WebGL2RenderingContext includes WebGL2RenderingContextOverloads;
         A <a href="../1.0/#DRAW_OPERATIONS">[Draw Operation]</a>.
         <br>
         Draw using the currently bound element array buffer. All error conditions specified for
-        <code>drawElements</code> in the section <a href="../1.0/index.html#WRITING_TO_THE_DRAWING_BUFFER">Writing
-        to the drawing buffer</a> of the WebGL 1.0 specification apply.<br><br>
+        <code>drawElements</code> in the section <a href="../1.0/index.html#5.14.11">Draw
+        Operations</a> of the WebGL 1.0 specification apply.<br><br>
 
         In addition, if indices used to draw are outside the range of [<em>start</em>, <em>end</em>], an implementation
         can either guarantee the behaviors defined in <a href="../1.0/index.html#ATTRIBS_AND_RANGE_CHECKING">Enabled
@@ -2534,7 +2534,7 @@ WebGL2RenderingContext includes WebGL2RenderingContextOverloads;
 
     <p>Pixels in the current framebuffer can be read back into an ArrayBufferView object or a
        WebGLBuffer bound to the <code>PIXEL_PACK_BUFFER</code> target.
-    <p>Only differences from <a href="../1.0/index.html#readpixels">Reading back pixels</a> in WebGL 1.0 are described here.</p>
+    <p>Only differences from <a href="../1.0/index.html#5.14.12">Read Operations</a> in WebGL 1.0 are described here.</p>
     <dl class="methods">
         <dt class="idl-code">
           undefined readPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format,
