@@ -3867,7 +3867,7 @@ function onContextCreationError(event) {
      "webglcontextcreationerror",
      onContextCreationError, false);
 
-  errorInfo = e.statusMessage || "Unknown";
+  errorInfo = event.statusMessage || "Unknown";
 }
 
 canvas.addEventListener(
