@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+Copyright (c) 2026 The Khronos Group Inc.
+Use of this source code is governed by an MIT-style license that can be
+found in the LICENSE.txt file.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>WebGL2 ignores 3D unpack state for 2D canvas uploads</title>
+<link rel="stylesheet" href="../../../resources/js-test-style.css">
+<script src="../../../js/js-test-pre.js"></script>
+<script src="../../../js/webgl-test-utils.js"></script>
+</head>
+<body>
+<div id="description"></div>
+<div id="console"></div>
+<script>
+"use strict";
+description("Only 3D uploads use UNPACK_IMAGE_HEIGHT and UNPACK_SKIP_IMAGES.");
+
+const wtu = WebGLTestUtils;
+const gl = wtu.create3DContext(undefined, undefined, 2);
+if (!gl) {
+  testFailed("Could not create a WebGL 2 context");
+} else {
+  const source = document.createElement('canvas');
+  source.width = source.height = 1;
+  const ctx = source.getContext('2d');
+  const fb = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.pixelStorei(gl.UNPACK_IMAGE_HEIGHT, 2);
+  ctx.fillStyle = 'red';
+  ctx.fillRect(0, 0, 1, 1);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0,
+                          gl.TEXTURE_2D, texture, 0);
+  wtu.glErrorShouldBe(gl, gl.NO_ERROR);
+  wtu.checkCanvasRect(gl, 0, 0, 1, 1, [255, 0, 0, 255], "texImage2D ignores image height");
+
+  gl.pixelStorei(gl.UNPACK_SKIP_IMAGES, 1);
+  ctx.fillStyle = 'blue';
+  ctx.fillRect(0, 0, 1, 1);
+  gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, source);
+  wtu.glErrorShouldBe(gl, gl.NO_ERROR);
+  wtu.checkCanvasRect(gl, 0, 0, 1, 1, [0, 0, 255, 255], "texSubImage2D ignores both 3D parameters");
+
+  // The next 3D upload must still honor both settings.
+  const volume = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_3D, volume);
+  const data = new Uint8Array(5 * 4);
+  data.set([0, 255, 0, 255], 4 * 4);
+  gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA8, 1, 1, 2, 0,
+                gl.RGBA, gl.UNSIGNED_BYTE, data);
+  gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, volume, 0, 1);
+  wtu.glErrorShouldBe(gl, gl.NO_ERROR);
+  wtu.checkCanvasRect(gl, 0, 0, 1, 1, [0, 255, 0, 255], "texImage3D still uses both parameters");
+
+  gl.deleteFramebuffer(fb);
+  gl.deleteTexture(texture);
+  gl.deleteTexture(volume);
+}
+var successfullyParsed = true;
+</script>
+<script src="../../../js/js-test-post.js"></script>
+</body>
+</html>
